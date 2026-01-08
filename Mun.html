@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منتظر عبد الزهراء | Mun.moe</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Amiri:wght@400;700&family=Reem+Kufi:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body, h2, h3, p, span, div, a, button {
+            font-family: 'Reem Kufi', sans-serif !important;
+            font-weight: 600;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0a1931, #1a1a2e, #16213e);
+            color: white;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        
+        /* خط الاسم - Cairo */
+        .name {
+            font-family: 'Cairo', sans-serif !important;
+            font-size: 3.2rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, #ffd700, #ff8c00, #ff4500, #ff1493);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+            letter-spacing: -1px;
+        }
+        
+        /* خط البيت الشعري - Amiri */
+        .poetry-verse {
+            font-family: 'Amiri', serif !important;
+            font-size: 1.8rem;
+            font-weight: 700;
+            font-style: italic;
+        }
+        
+        /* خط "أحبج زهراء" - Amiri */
+        .love-message {
+            font-family: 'Amiri', serif !important;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #ffb6c1;
+        }
+        
+        /* الخلفية المغوشة */
+        .blur-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://i.ibb.co/XfdzMbt6/x.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            filter: blur(15px) brightness(0.5);
+            z-index: -2;
+        }
+        
+        .blur-bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        
+        /* قسم الصورة والاسم */
+        .profile-section {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeIn 1.5s ease;
+        }
+        
+        .profile-image {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            border: 6px solid rgba(255, 215, 0, 0.3);
+            object-fit: cover;
+            margin-bottom: 25px;
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.5),
+                0 0 0 1px rgba(255, 215, 0, 0.1),
+                0 0 20px rgba(255, 215, 0, 0.2);
+            transition: transform 0.5s ease, border-color 0.5s ease;
+        }
+        
+        .profile-image:hover {
+            transform: scale(1.05);
+            border-color: #ffd700;
+        }
+        
+        .quote {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-top: 20px;
+            color: #fffacd;
+            line-height: 1.8;
+            padding: 20px 30px;
+            max-width: 800px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+        }
+        
+        /* قسم الروابط */
+        .links-section {
+            width: 100%;
+            max-width: 850px;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 35px;
+            margin-top: 20px;
+            border: 2px solid rgba(255, 215, 0, 0.2);
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            animation: fadeInUp 1.8s ease;
+        }
+        
+        .links-title {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 30px;
+            color: #ffd700;
+            border-bottom: 3px solid rgba(255, 215, 0, 0.4);
+            padding-bottom: 15px;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+        }
+        
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .icon-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+            transition: all 0.4s ease;
+            width: 90px;
+        }
+        
+        .icon-link:hover {
+            transform: translateY(-10px);
+        }
+        
+        .icon-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 34px;
+            margin-bottom: 12px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(5px);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .icon-link:hover .icon-circle {
+            background: rgba(255, 215, 0, 0.15);
+            border-color: #ffd700;
+            transform: scale(1.1);
+            box-shadow: 
+                0 10px 20px rgba(255, 215, 0, 0.3),
+                0 0 30px rgba(255, 215, 0, 0.2);
+        }
+        
+        .icon-name {
+            font-size: 1rem;
+            text-align: center;
+            font-weight: 600;
+            color: #e6e6fa;
+        }
+        
+        /* قسم الأغنية */
+        .music-section {
+            margin-top: 40px;
+            text-align: center;
+            width: 100%;
+        }
+        
+        .music-box {
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.3), rgba(178, 34, 34, 0.2));
+            border-radius: 20px;
+            padding: 25px;
+            margin-top: 20px;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .verse {
+            color: #fffacd;
+            line-height: 1.9;
+            margin-top: 20px;
+            position: relative;
+            z-index: 1;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+        
+        .audio-player {
+            width: 100%;
+            margin-top: 20px;
+            border-radius: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+        
+        /* التخصيص حسب المنصة */
+        .telegram .icon-circle { color: #0088cc; }
+        .instagram .icon-circle { color: #E1306C; }
+        .spotify .icon-circle { color: #1DB954; }
+        .tiktok .icon-circle { color: #000000; background: rgba(255, 255, 255, 0.9); }
+        
+        /* التذييل */
+        .footer {
+            margin-top: 50px;
+            text-align: center;
+            padding: 25px;
+            border-top: 2px solid rgba(255, 215, 0, 0.2);
+            width: 100%;
+        }
+        
+        .copyright {
+            font-size: 1rem;
+            color: #aaa;
+            margin-top: 10px;
+        }
+        
+        /* الأنيميشن */
+        @keyframes fadeIn {
+            from { 
+                opacity: 0; 
+                transform: translateY(-20px);
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        /* التجاوب مع الشاشات الصغيرة */
+        @media (max-width: 768px) {
+            .name { font-size: 2.5rem; }
+            .quote { font-size: 1.7rem; padding: 15px; }
+            .profile-image { width: 190px; height: 190px; }
+            .links-section { padding: 25px; }
+            .social-icons { gap: 20px; }
+            .icon-circle { width: 70px; height: 70px; font-size: 30px; }
+            .icon-link { width: 80px; }
+            .verse { font-size: 1.4rem; }
+            .love-message { font-size: 1.5rem; }
+            .poetry-verse { font-size: 1.5rem; }
+        }
+        
+        @media (max-width: 480px) {
+            .name { font-size: 2rem; }
+            .quote { font-size: 1.4rem; }
+            .profile-image { width: 160px; height: 160px; }
+            .social-icons { gap: 15px; }
+            .icon-link { width: 70px; }
+            .icon-circle { width: 60px; height: 60px; font-size: 26px; }
+            .icon-name { font-size: 0.9rem; }
+            .verse { font-size: 1.2rem; padding: 10px; }
+            .links-title { font-size: 1.7rem; }
+            .love-message { font-size: 1.3rem; }
+            .poetry-verse { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- الخلفية المغوشة -->
+    <div class="blur-bg"></div>
+    <div class="blur-bg-overlay"></div>
+    
+    <div class="container">
+        <!-- قسم الصورة والاسم -->
+        <div class="profile-section">
+            <img src="https://i.ibb.co/k2TCTMqF/x.jpg" alt="صورة منتظر عبد الزهراء" class="profile-image">
+            <h1 class="name">منتظر عبد الزهراء</h1>
+            <p class="quote">مَا جِئتُ طَالِبًا وَصلًا بَل إنكِشَافًا</p>
+        </div>
+        
+        <!-- قسم الروابط -->
+        <div class="links-section">
+            <h2 class="links-title">تواصل معي</h2>
+            
+            <div class="social-icons">
+                <!-- تيليجرام - القناة -->
+                <a href="https://t.me/moklls18saga" target="_blank" class="icon-link telegram">
+                    <div class="icon-circle">
+                        <i class="fab fa-telegram"></i>
+                    </div>
+                    <span class="icon-name">قناة تيليجرام</span>
+                </a>
+                
+                <!-- تيليجرام - الحساب -->
+                <a href="https://t.me/lo1khayyam" target="_blank" class="icon-link telegram">
+                    <div class="icon-circle">
+                        <i class="fab fa-telegram"></i>
+                    </div>
+                    <span class="icon-name">حساب تيليجرام</span>
+                </a>
+                
+                <!-- انستغرام -->
+                <a href="https://instagram.com/pallas.and.zahraa.worshiper" target="_blank" class="icon-link instagram">
+                    <div class="icon-circle">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                    <span class="icon-name">انستغرام</span>
+                </a>
+                
+                <!-- سبوتيفاي -->
+                <a href="https://open.spotify.com/user/31nliqqd2xq3wdhfbp4mgeqnyl7e" target="_blank" class="icon-link spotify">
+                    <div class="icon-circle">
+                        <i class="fab fa-spotify"></i>
+                    </div>
+                    <span class="icon-name">سبوتيفاي</span>
+                </a>
+                
+                <!-- تيك توك -->
+                <a href="https://tiktok.com/@am4d3usm0z4rt" target="_blank" class="icon-link tiktok">
+                    <div class="icon-circle">
+                        <i class="fab fa-tiktok"></i>
+                    </div>
+                    <span class="icon-name">تيك توك</span>
+                </a>
+            </div>
+            
+            <!-- قسم الأغنية -->
+            <div class="music-section">
+                <div class="music-box">
+                    <!-- رابط MP3 المباشر -->
+                    <audio id="myAudio" controls autoplay loop class="audio-player">
+                        <source src="https://files.catbox.moe/7ywk7h.mp3" type="audio/mpeg">
+                        متصفحك لا يدعم تشغيل الصوتيات.
+                    </audio>
+                    
+                    <p class="verse poetry-verse">
+                        فَيَا رُبَّ أَمرٍ أَنِستُ بِه مِن كُربَةٍ<br>
+                        حَتّىٰ غَدَا بَينَ الجُلَّاسِ دَهراً مَطويَّا
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- التذييل -->
+        <div class="footer">
+            <p class="love-message">أحبج زهراء ❤️</p>
+            <p class="copyright">© 2023 منتظر عبد الزهراء | Mun.moe</p>
+        </div>
+    </div>
+
+    <script>
+        // جعل الصوت يبدأ تلقائياً ويكرر
+        document.addEventListener('DOMContentLoaded', function() {
+            const audio = document.getElementById('myAudio');
+            
+            // محاولة تشغيل الصوت تلقائياً
+            const playPromise = audio.play();
+            
+            if (playPromise !== undefined) {
+                playPromise.catch(function(error) {
+                    console.log("التشغيل التلقائي منع من قبل المتصفح");
+                    // لا نضيف زر تشغيل إضافي كما طلبت
+                });
+            }
+            
+            // التأكد من تكرار الأغنية
+            audio.loop = true;
+            
+            // إضافة تأثيرات تفاعلية للأيقونات
+            const iconLinks = document.querySelectorAll('.icon-link');
+            iconLinks.forEach(link => {
+                link.addEventListener('mouseenter', function() {
+                    const icon = this.querySelector('.icon-circle');
+                    icon.style.transform = 'scale(1.15) rotate(5deg)';
+                });
+                
+                link.addEventListener('mouseleave', function() {
+                    const icon = this.querySelector('.icon-circle');
+                    icon.style.transform = 'scale(1) rotate(0deg)';
+                });
+            });
+            
+            // تأثير التلألأ للاسم
+            const nameElement = document.querySelector('.name');
+            setInterval(() => {
+                nameElement.style.animation = 'pulse 2s ease-in-out';
+                setTimeout(() => {
+                    nameElement.style.animation = '';
+                }, 2000);
+            }, 8000);
+        });
+    </script>
+</body>
+</html>
